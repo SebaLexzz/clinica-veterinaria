@@ -23,12 +23,21 @@ export class VeterinariaService {
     if (mascotasGuardadas) {
       const data: IMascota[] = JSON.parse(mascotasGuardadas);
       this.mascotas = data.map(
-        (m) => new Mascota(m.nombre, m.especie, m.edad, m.dueno, m.telefono, m.id)
+        (m) =>
+          new Mascota(
+            m.nombre,
+            m.especie,
+            m.edad,
+            m.unidadEdad || 'años',
+            m.dueno,
+            m.telefono,
+            m.id
+          )
       );
     } else {
       this.mascotas = [
-        new Mascota('Firulais', 'Perro', 3, 'Carlos Pérez', '987654321', 1),
-        new Mascota('Michi', 'Gato', 2, 'Ana Torres', '912345678', 2),
+        new Mascota('Firulais', 'Perro', 3, 'años', 'Carlos Pérez', '987654321', 1),
+        new Mascota('Michi', 'Gato', 6, 'meses', 'Ana Torres', '912345678', 2),
       ];
       this.guardarMascotas();
     }
@@ -78,10 +87,11 @@ export class VeterinariaService {
     nombre: string,
     especie: 'Perro' | 'Gato' | 'Otro',
     edad: number,
+    unidadEdad: 'años' | 'meses',
     dueno: string,
     telefono: string
   ): void {
-    const nueva = new Mascota(nombre, especie, edad, dueno, telefono);
+    const nueva = new Mascota(nombre, especie, edad, unidadEdad, dueno, telefono);
     this.mascotas.push(nueva);
     this.guardarMascotas();
   }

@@ -31,7 +31,7 @@ export class Citas implements OnInit {
 
   ngOnInit(): void {
     this.mascotas = this.vetService.obtenerMascotas();
-    this.citas = this.vetService.obtenerCitas();
+    this.cargarCitasPendientes();
 
     const hoy = new Date().toISOString().split('T')[0];
 
@@ -43,6 +43,12 @@ export class Citas implements OnInit {
     });
   }
 
+  private cargarCitasPendientes(): void {
+    this.citas = this.vetService
+      .obtenerCitas()
+      .filter((c) => c.estado === 'Pendiente');
+  }
+
   agendarCita(): void {
     if (this.citaForm.invalid) {
       this.citaForm.markAllAsTouched();
@@ -51,12 +57,12 @@ export class Citas implements OnInit {
 
     const { mascotaId, fecha, hora, motivo } = this.citaForm.value;
     this.vetService.agregarCita(Number(mascotaId), fecha, hora, motivo);
-    this.citas = this.vetService.obtenerCitas();
+    this.cargarCitasPendientes();
     this.citaForm.patchValue({ motivo: '' });
   }
 
   marcarAtendida(citaId: number): void {
     this.vetService.marcarComoAtendida(citaId);
-    this.citas = this.vetService.obtenerCitas();
+    this.cargarCitasPendientes();
   }
 }

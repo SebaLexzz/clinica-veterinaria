@@ -33,8 +33,25 @@
           </div>
 
           <div class="mb-3">
-            <label class="form-label">Edad (años)</label>
-            <input type="number" class="form-control" formControlName="edad" />
+            <label class="form-label">Edad</label>
+            <div class="input-group">
+              <input
+                type="number"
+                class="form-control"
+                formControlName="edad"
+                min="1"
+              />
+              <select class="form-select" formControlName="unidadEdad" style="max-width: 110px;">
+                <option value="años">Años</option>
+                <option value="meses">Meses</option>
+              </select>
+            </div>
+            <div
+              class="text-danger small"
+              *ngIf="mascotaForm.get('edad')?.touched && mascotaForm.get('edad')?.invalid"
+            >
+              La edad debe ser mayor o igual a 1.
+            </div>
           </div>
 
           <div class="mb-3">

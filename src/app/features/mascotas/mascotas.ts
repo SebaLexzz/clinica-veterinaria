@@ -29,7 +29,8 @@ export class Mascotas implements OnInit {
     this.mascotaForm = this.fb.group({
       nombre: ['', [Validators.required, Validators.minLength(2)]],
       especie: ['Perro', Validators.required],
-      edad: [1, [Validators.required, Validators.min(0), Validators.max(30)]],
+      edad: [1, [Validators.required, Validators.min(1), Validators.max(30)]],
+      unidadEdad: ['años', Validators.required],
       dueno: ['', Validators.required],
       telefono: ['', [Validators.required, Validators.pattern('^[0-9]{9}$')]],
     });
@@ -41,10 +42,10 @@ export class Mascotas implements OnInit {
       return;
     }
 
-    const { nombre, especie, edad, dueno, telefono } = this.mascotaForm.value;
-    this.vetService.agregarMascota(nombre, especie, edad, dueno, telefono);
+    const { nombre, especie, edad, unidadEdad, dueno, telefono } = this.mascotaForm.value;
+    this.vetService.agregarMascota(nombre, especie, edad, unidadEdad, dueno, telefono);
     this.mascotas = this.vetService.obtenerMascotas();
-    this.mascotaForm.reset({ especie: 'Perro', edad: 1 });
+    this.mascotaForm.reset({ especie: 'Perro', edad: 1, unidadEdad: 'años' });
   }
 
   irAlHistorial(mascotaId: number): void {
